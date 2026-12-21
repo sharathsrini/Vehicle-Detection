@@ -1,5 +1,7 @@
 <p align="center"><img src="assets/banner.svg" width="100%" alt="Vehicle Detection: Finding cars in dashcam video with HOG features and an SVM"></p>
 
+<p align="center"><a href="https://github.com/sharathsrini/Vehicle-Detection/actions/workflows/run.yml"><img src="https://github.com/sharathsrini/Vehicle-Detection/actions/workflows/run.yml/badge.svg" alt="Detect vehicles"></a></p>
+
 Draws a box around every car in a dashcam video, using classical computer vision rather than a neural network. A classifier learns what a car patch looks like from its edge directions and colours, a sliding window scans each frame, and a heat map across frames keeps the real cars and throws away one-off false alarms.
 
 ### How it works
@@ -24,6 +26,16 @@ HOG settings: 9 orientations, 8 pixels per cell, 2 cells per block. HOG is compu
 </table>
 
 The full run on the highway video is in [`project_video_output.mp4`](project_video_output.mp4); [`vehicle and lane detection.mp4`](vehicle%20and%20lane%20detection.mp4) combines it with [lane finding](https://github.com/sharathsrini/Advance-Lane-Detection).
+
+### Rerun on every push
+
+GitHub Actions loads the trained classifier in [`svc_pickle.p`](svc_pickle.p) and the pipeline functions from the notebook with [`ci/run.py`](ci/run.py), then runs them on the six test images and every frame of `test_video.mp4`.
+
+<table>
+<tr><td width="100%" align="center"><img src="results/test_images.png" width="100%" alt="Detected cars on the six test images, with the heat map inset"><br><sub>Latest run, each image on its own. It shows the classifier's real limits: a false alarm on the empty road in test2, and two cars side by side merged into one box in test5 and test6</sub></td></tr>
+</table>
+
+The run fails if a car is found in fewer than 80% of video frames. Latest numbers: [`results/summary.md`](results/summary.md).
 
 ### Run it
 
