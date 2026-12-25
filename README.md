@@ -1,5 +1,7 @@
 <p align="center"><img src="assets/banner.svg" width="100%" alt="Vehicle Detection: Finding cars in dashcam video with HOG features and an SVM"></p>
 
+> *A learning project from 2018, kept for reference and no longer maintained. Newer work is on [the project map](https://sharathsrini.github.io/map/).*
+
 <p align="center"><a href="https://github.com/sharathsrini/Vehicle-Detection/actions/workflows/run.yml"><img src="https://github.com/sharathsrini/Vehicle-Detection/actions/workflows/run.yml/badge.svg" alt="Detect vehicles"></a></p>
 
 Draws a box around every car in a dashcam video, using classical computer vision rather than a neural network. A classifier learns what a car patch looks like from its edge directions and colours, a sliding window scans each frame, and a heat map across frames keeps the real cars and throws away one-off false alarms.
@@ -49,6 +51,10 @@ jupyter notebook "Vehicle Detection.ipynb"
 The trained classifier and scaler are saved in `svc_pickle.p`, so you can skip training. The car and non-car training images come from the GTI and KITTI datasets.
 
 Built during the Udacity Self-Driving Car Engineer Nanodegree.
+
+### Credits
+
+A project of Udacity's Self-Driving Car Engineer Nanodegree. The brief, the test videos and the functions for features and sliding windows from the lessons are Udacity's, under the MIT licence in [`LICENSE`](LICENSE). The training images come from the GTI vehicle database and the KITTI benchmark.
 
 ---
 
